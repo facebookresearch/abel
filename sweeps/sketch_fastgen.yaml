@@ -1,0 +1,30 @@
+# Copyright (c) Meta Platforms, Inc. and affiliates.
+# All rights reserved.
+
+# Iterative sketching with FastGen inference
+#
+# Configure paths via environment variables or ~/.xlean/config.json
+# See README.md for setup instructions.
+
+# Input data and Lean repository
+data: ["${XLEAN_DATA_DIR}/proofnet/val.jsonl"]
+repo_dir: ["${XLEAN_REPO_DIR}/proofnet/"]
+
+# Inference backend
+inference: [fastgen]
+checkpoint_dir: ["${XLEAN_CHECKPOINT_DIR}/Meta-Llama-3.3-70B-Instruct/"]
+
+# Generation parameters
+gen.temperature: [0.2, 0.3, 0.4]
+gen.top_p: [0.95]
+gen.max_gen: [1024]
+gen.max_seq: [-1]
+gen.max_batch: [128]
+gen.host_cache_gb: [50]
+gen.num_cuda_graphs: [8]
+gen.prefill_gb: [1]
+gen.gpu_gb: [71]
+
+# Multi-turn parameters
+n_turns: [5, 10, 20]
+n_threads: [400]

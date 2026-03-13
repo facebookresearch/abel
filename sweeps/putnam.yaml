@@ -1,0 +1,45 @@
+# Copyright (c) Meta Platforms, Inc. and affiliates.
+# All rights reserved.
+
+# Putnam + MiniF2F benchmark training
+# 32 nodes, of which 1 trainer node
+#
+# Configure paths via environment variables or ~/.xlean/config.json
+# See README.md for setup instructions.
+
+orl.local_buffer_size: [10]  # batches
+orl.num_trainers: [8]
+optim.lr: [4e-5]
+batch_size: [4]
+orl.max_views: [1, 2]
+orl.min_views: [1]
+
+# Model checkpoint - set XLEAN_CHECKPOINT_DIR or provide absolute path
+finetuning_dir: ["${XLEAN_CHECKPOINT_DIR}/lean4_v10/1e-4_acc/"]
+
+# Evaluation datasets - set XLEAN_DATA_DIR or provide absolute paths
+orl.eval.data: [
+  "${XLEAN_DATA_DIR}/minif2f/val.jsonl:1,${XLEAN_DATA_DIR}/minif2f_curriculum/val.jsonl:1,${XLEAN_DATA_DIR}/putnam/val.jsonl:1"
+]
+
+orl.eval.max_expansions: [1280]
+orl.eval.use_multisample: [true]
+orl.eval.sample_params: [true]
+orl.eval.max_temperature: [2.4]
+orl.eval.use_htps_value: [true]
+orl.sample_decay: [0.5]
+orl.bulk.gen.top_p: [1.0]
+
+orl.bulk.gen.max_batch: [64]
+orl.bulk.gen.max_seq: [2048]
+orl.num_provers_per_worker: [10]
+orl.buffer_size: [1000000]
+orl.burn_in: [8000]  # samples
+orl.model_update_freq: [10]
+
+# SFT data for rehearsal
+rehearsal: [0.1]
+data: ["${XLEAN_DATA_DIR}/shuffled/lean4_v10"]
+
+eval_freq: [500]
+keep_eval_checkpoints: [true]

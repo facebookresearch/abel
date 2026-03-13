@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+
+xlean.egg-info/
+build/
+data/

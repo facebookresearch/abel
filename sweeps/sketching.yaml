@@ -1,0 +1,12 @@
+# Copyright (c) Meta Platforms, Inc. and affiliates.
+# All rights reserved.
+
+# Sketching sweep configuration
+#
+# Before running, set these environment variables:
+#   - XLEAN_DATA_DIR: Base directory for data files
+#   - XLEAN_REPO_DIR: Base directory for Lean repositories
+# Or provide paths directly in the YAML values below.
+
+data: ["${XLEAN_DATA_DIR}/proofnet/proofnet/val.jsonl"]
+repo_dir: ["${XLEAN_REPO_DIR}/proofnet/"]

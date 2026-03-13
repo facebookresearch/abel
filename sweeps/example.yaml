@@ -1,0 +1,40 @@
+# Copyright (c) Meta Platforms, Inc. and affiliates.
+# All rights reserved.
+
+# Example sweep configuration for xLean
+#
+# IMPORTANT: Before running sweeps, configure your paths!
+# See README.md for setup instructions.
+#
+# Required environment variables or config file (~/.xlean/config.json):
+#   - XLEAN_CHECKPOINT_DIR: Base directory for model checkpoints
+#   - XLEAN_DATA_DIR: Base directory for data files
+#   - XLEAN_TOKENIZER_DIR: Directory containing tokenizer files
+#
+# Example paths (replace with your actual paths):
+#   checkpoint_dir: /path/to/your/checkpoints/model_name/
+#   data_path: /path/to/your/data/benchmark/
+#   tokenizer: /path/to/your/tokenizers/cl_toplang_128k.tiktoken
+
+# Model checkpoint directory
+bulk.ckpt_dir: ["${XLEAN_CHECKPOINT_DIR}/lean4/checkpoint_consolidated/"]
+
+# Generation parameters
+bulk.gen.max_batch: [64]
+bulk.gen.max_seq: [4096]
+bulk.gen.max_gen: [200]
+bulk.gen.logprobs: [true]
+bulk.gen.continuous_refill: [true]
+
+# Prover configuration
+pr.data_path: ["${XLEAN_DATA_DIR}/leandojo_benchmark_4/random/"]
+pr.split: [val200]
+pr.verbose: [true]
+pr.cpus_per_gpu: [3]
+pr.tokenizer: ["${XLEAN_TOKENIZER_DIR}/cl_toplang_128k.tiktoken"]
+pr.use_multisample: [true]
+pr.max_expansions: [20]
+pr.timeout: [0]
+pr.tactic_timeout: [120]
+pr.use_mcts: [false]
+pr.tree_repl: [true]

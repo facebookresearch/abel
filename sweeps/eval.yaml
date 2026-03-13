@@ -1,0 +1,38 @@
+# Copyright (c) Meta Platforms, Inc. and affiliates.
+# All rights reserved.
+
+# Evaluation-only sweep (no training)
+# 1 node, no trainers
+#
+# Configure paths via environment variables or ~/.xlean/config.json
+# See README.md for setup instructions.
+
+orl.num_trainers: [0]
+
+# Checkpoints to evaluate - add your checkpoint paths
+finetuning_dir: [
+  "${XLEAN_CHECKPOINT_DIR}/lean4_v10/1e-4_acc/",
+  # Add more checkpoints to compare here
+]
+
+orl.eval.max_expansions: [128]
+orl.eval.use_multisample: [true]
+
+# Evaluation parameters to sweep
+orl.eval.sample_params: [true, false]
+orl.eval.sample_budget: [false]  # eval mode, fixed budget
+orl.eval.add_default_tactics: [true, false]
+orl.eval.max_temperature: [1.5, 2.0]
+
+orl.bulk.gen.max_batch: [64]
+orl.bulk.gen.max_seq: [2048]
+orl.num_provers_per_worker: [20]
+orl.buffer_size: [0]
+orl.infinite: [false]
+orl.eval.n_attempts: [8]
+
+# Data paths
+data: ["${XLEAN_DATA_DIR}/shuffled/lean4_v10"]
+orl.eval.data: [
+  "${XLEAN_DATA_DIR}/minif2f/test.jsonl"
+]

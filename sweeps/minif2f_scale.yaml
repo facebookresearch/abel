@@ -1,0 +1,36 @@
+# Copyright (c) Meta Platforms, Inc. and affiliates.
+# All rights reserved.
+
+# MiniF2F scaling experiments
+# 16 nodes, of which 1 trainer node
+#
+# Configure paths via environment variables or ~/.xlean/config.json
+# See README.md for setup instructions.
+
+orl.local_buffer_size: [10]  # batches
+orl.num_trainers: [8]
+optim.lr: [1e-5, 4e-5]
+batch_size: [4]
+orl.max_views: [3, 5]
+orl.min_views: [1]
+
+# Model checkpoint
+finetuning_dir: ["${XLEAN_CHECKPOINT_DIR}/lean4_v10/1e-4_acc/"]
+
+# Evaluation dataset
+orl.eval.data: ["${XLEAN_DATA_DIR}/minif2f/val.jsonl"]
+orl.eval.max_expansions: [1280]
+orl.eval.use_multisample: [true]
+
+orl.bulk.gen.max_batch: [64]
+orl.bulk.gen.max_seq: [2048]
+orl.num_provers_per_worker: [20]
+orl.buffer_size: [1000000]
+orl.burn_in: [8000]  # samples
+orl.model_update_freq: [50]
+
+# SFT data for rehearsal
+rehearsal: [0.1]
+data: ["${XLEAN_DATA_DIR}/shuffled/lean4_v10"]
+
+eval_freq: [200]
