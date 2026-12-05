@@ -243,7 +243,7 @@ def training_loop(ctx: TrainingContext, orl: OnlineRLContext) -> None:
 
             # binary cross entropy loss:
             v = value[value_mask]  # (len,)
-            target = torch.stack((v, 1 - v), dim=1)  # (len, 2)
+            target = torch.stack((1 - v, v), dim=1)  # (len, 2)
             lc = log_critic[value_mask, :]  # (len, 2)
             
             value_loss = -state.scale * torch.sum(target * lc, dim=1)  # (len,)
